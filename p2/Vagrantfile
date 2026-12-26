@@ -1,0 +1,14 @@
+Vagrant.configure("2") do |config|
+  config.vm.box = "Ubuntu-22.04-LTS"
+  config.vm.box_url = "https://cloud-images.ubuntu.com/jammy/current/jammy-server-cloudimg-amd64-vagrant.box"
+
+  config.vm.define "mmardiS" do |s|
+    s.vm.hostname = "mmardiS"   # change login -> your username
+    s.vm.network "private_network", ip: "192.168.56.110"
+    s.vm.provider "virtualbox" do |vb|
+      vb.memory = 2048
+      vb.cpus = 2
+    end
+    s.vm.provision "shell", path: "scripts/install_server.sh"
+  end
+end
